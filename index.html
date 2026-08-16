@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AR วัดความเร็ววัตถุจากมือ</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="logo">AR</span><div><h1>AR วัดความเร็ววัตถุ</h1><p>ปล่อยจากมือ → ตรวจจับ → วัดเวลาและความเร็วแบบ Real-time</p></div></div></header>
+<main>
+<section class="controls card">
+  <label>วัตถุเป้าหมาย
+    <select id="target"><option value="sports ball">ลูกบอล</option><option value="apple">แอปเปิล</option><option value="bottle">ขวด</option><option value="cup">แก้ว</option><option value="book">หนังสือ</option><option value="remote">รีโมต</option></select>
+  </label>
+  <label>ความสูงเริ่มต้น (m)<input id="height" type="number" min="0.2" step="0.01" value="1.20"></label>
+  <label>วิธีคำนวณ
+    <select id="mode"><option value="vision">จากการติดตามภาพกล้อง</option><option value="physics">เทียบแบบจำลอง g = 9.81 m/s²</option></select>
+  </label>
+  <button id="start">📷 เริ่มการทดลอง</button><button id="stop" class="secondary" disabled>หยุด</button>
+</section>
+<section class="lab">
+ <div class="camera card"><div class="stage"><video id="video" playsinline muted></video><canvas id="overlay"></canvas><div id="status" class="status">กด “เริ่มการทดลอง” แล้วอนุญาตกล้อง</div></div><div class="tip">วางกล้องให้เห็นมือ วัตถุ และพื้นตลอดช่วงการตก แล้วปล่อยวัตถุลงตรง ๆ</div></div>
+ <aside class="card metrics">
+  <h2>ผลแบบ Real-time</h2>
+  <div class="metric"><span>สถานะ</span><b id="state">พร้อม</b></div>
+  <div class="metric"><span>เวลาหลังปล่อย</span><b id="time">0.000 s</b></div>
+  <div class="metric"><span>ความเร็วโดยประมาณ</span><b id="speed">0.00 m/s</b></div>
+  <div class="metric"><span>ความเร็วสูงสุด</span><b id="maxSpeed">0.00 m/s</b></div>
+  <div class="metric"><span>ระยะตก</span><b id="distance">0.00 m</b></div>
+  <div class="metric"><span>ความคลาดเคลื่อน</span><b id="confidence">—</b></div>
+  <div class="buttons"><button id="record" disabled>⏺ บันทึกผล</button><button id="reset" class="secondary">รีเซ็ต</button></div>
+ </aside>
+</section>
+<section class="card info"><h2>หลักการทดลอง</h2><p>ระบบตรวจจับวัตถุจากภาพกล้องและติดตามตำแหน่งจุดศูนย์กลางทุกเฟรม จากนั้นคำนวณการเปลี่ยนตำแหน่งต่อเวลาเป็นความเร็ว โดยต้องกำหนดสเกลระยะจริงจากความสูงเริ่มต้นเพื่อแปลงพิกเซลเป็นเมตร</p><div class="formula"><span>ความเร็วเฉลี่ย</span><strong>v = Δs / Δt</strong></div><p class="warning">หมายเหตุ: กล้องโทรศัพท์เป็นภาพ 2 มิติ จึงเป็นการวัดเชิงประมาณ หากต้องการค่าทางฟิสิกส์ที่แม่นยำควรใช้ระยะอ้างอิง/เครื่องหมายวัดระยะและกล้องที่ตั้งนิ่ง</p></section>
+<section class="card"><h2>บันทึกการทดลอง</h2><div class="tablewrap"><table><thead><tr><th>ครั้ง</th><th>วัตถุ</th><th>เวลา</th><th>ระยะ</th><th>ความเร็วสูงสุด</th><th>วันที่</th></tr></thead><tbody id="log"></tbody></table></div></section>
+</main>
+<footer>AR Speed Drop Lab • GitHub Pages • WebRTC + TensorFlow.js + COCO-SSD + Chart.js</footer>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+<script src="js/app.js"></script>
+</body></html>
